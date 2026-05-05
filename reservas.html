@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Sapiens | Reservas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">ECO-<span>SAPIENS</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="exhibiciones.html">Exhibiciones</a></li>
+                <li><a href="reservas.html" class="active">Reservas</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="reservas" class="py-5">
+            <div class="container">
+                <div class="section-header" data-label="Tickets">
+                    <h2>Reserva de Turnos</h2>
+                </div>
+                <div class="cards-grid">
+                    <!-- Turno 10:00 -->
+                    <div class="glass-card">
+                        <div class="card-body">
+                            <h3>Turno Mañana</h3>
+                            <p class="text-mono">10:00 HS</p>
+                            <div class="capacity-bar"><div id="bar-10" class="capacity-fill" style="width: 100%"></div></div>
+                            <p class="mt-2 small">Cupos: <span id="cupo-10">15</span>/15</p>
+                            <button id="btn-10" class="btn btn-primary mt-3" onclick="reservar(10)">Reservar Lugar</button>
+                        </div>
+                    </div>
+                    <!-- Turno 12:00 -->
+                    <div class="glass-card">
+                        <div class="card-body">
+                            <h3>Turno Mediodía</h3>
+                            <p class="text-mono">12:00 HS</p>
+                            <div class="capacity-bar"><div id="bar-12" class="capacity-fill" style="width: 100%"></div></div>
+                            <p class="mt-2 small">Cupos: <span id="cupo-12">15</span>/15</p>
+                            <button id="btn-12" class="btn btn-primary mt-3" onclick="reservar(12)">Reservar Lugar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="py-5">
+            <div class="container">
+                <div class="section-header" data-label="Métricas">
+                    <h2>Panel de Control</h2>
+                </div>
+                <div class="cards-grid">
+                    <div class="glass-card"><div class="card-body text-center"><small>Visitantes</small><h2 class="neon-text" id="metric-total">0</h2></div></div>
+                    <div class="glass-card"><div class="card-body text-center"><small>Saturación</small><h2 class="neon-text" id="metric-percent">0%</h2><div class="capacity-bar"><div class="capacity-fill" id="metric-bar" style="width: 0%"></div></div></div></div>
+                    <div class="glass-card" style="grid-column: span 1;"><div class="card-body"><h3>Historial</h3><div id="historial-lista" class="text-mono" style="font-size: 0.7rem; max-height: 100px; overflow-y: auto;"></div></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para las alertas de reserva -->
+    <div id="modal-overlay" class="modal-overlay" onclick="cerrarModalOverlay(event)">
+        <div id="modal" class="modal">
+            <div id="modal-contenido"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

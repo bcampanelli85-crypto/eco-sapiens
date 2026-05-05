@@ -3,192 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ECO-SAPIENS | Museo del Futuro</title>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <title>Eco-Sapiens | Inicio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <!-- ── HEADER ─────────────────────────────────────────── -->
     <header>
-        <div class="container flex-between">
-            <div class="nav-logo">ECO-SAPIENS</div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#exhibiciones">Exhibiciones</a></li>
-                    <li><a href="#reservas">Reservas</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
+        <nav class="container">
+            <div class="logo">ECO-<span>SAPIENS</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="exhibiciones.html">Exhibiciones</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
-
-        <!-- ── HERO ───────────────────────────────────────── -->
         <section class="hero">
-            <div class="container hero-content animate-fade-up">
-                <p class="hero-eyebrow">Año 2026 · Ciudad del Futuro · Sector C-14</p>
-                <h1>Museo<br>Eco-Sapiens</h1>
-                <p>Donde la biología se fusiona con la tecnología.<br>Explorá el futuro de la conciencia humana.</p>
-                <div class="flex gap-2 mt-4">
-                    <a href="#exhibiciones" class="btn btn-primary">Ver Exhibiciones</a>
-                    <a href="#reservas" class="btn-secondary">Reservar Entrada</a>
+            <div class="container text-center">
+                <h1 class="glitch" data-text="MUSEO DEL FUTURO">MUSEO DEL FUTURO</h1>
+                <p class="lead">Donde la ecología y la tecnología convergen en una experiencia única.</p>
+                <div class="mt-4">
+                    <a href="exhibiciones.html" class="btn btn-primary">Explorar Galerías</a>
                 </div>
             </div>
         </section>
-
-        <!-- ── EXHIBICIONES ───────────────────────────────── -->
-        <section id="exhibiciones">
-            <div class="container">
-                <div class="section-header" data-label="Colección Permanente">
-                    <h2>Nuestras Exhibiciones</h2>
-                </div>
-
-                <div class="cards-grid">
-
-                    <article class="exhibit-card animate-fade-up delay-1">
-                        <div class="img-wrap">
-                            <img src="imagen_0.png" alt="Bosque de Cristal">
-                        </div>
-                        <div class="card-body">
-                            <span class="exhibit-tag">Biodigital</span>
-                            <h3>El Bosque de Cristal</h3>
-                            <p>Instalación interactiva de árboles de fibra óptica que reaccionan al pulso cardíaco, explorando la conexión entre biología y redes digitales.</p>
-                            <div class="flex-between mt-3">
-                                <span class="avail-badge avail-badge--available">Disponible</span>
-                                <small>Ruta Técnica</small>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="exhibit-card animate-fade-up delay-2">
-                        <div class="img-wrap">
-                            <img src="imagen_1.png" alt="Retratos de Arena">
-                        </div>
-                        <div class="card-body">
-                            <span class="exhibit-tag">Nanotecnología</span>
-                            <h3>Retratos de Arena Inteligente</h3>
-                            <p>Esculturas cinéticas de nanotecnología que fluyen y cambian de forma, representando la impermanencia del ser humano.</p>
-                            <div class="flex-between mt-3">
-                                <span class="avail-badge avail-badge--low">Últimos cupos</span>
-                                <small>Ruta Filosófica</small>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="exhibit-card animate-fade-up delay-3">
-                        <div class="img-wrap">
-                            <img src="imagen_2.png" alt="Mural de los Susurros">
-                        </div>
-                        <div class="card-body">
-                            <span class="exhibit-tag">Interactiva</span>
-                            <h3>El Mural de los Susurros</h3>
-                            <p>Superficie reactiva de 360° que transforma sonidos en poemas visuales proyectados, creando un archivo efímero de interacciones.</p>
-                            <div class="flex-between mt-3">
-                                <span class="avail-badge avail-badge--available">Disponible</span>
-                                <small>Ruta Interactiva</small>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ── RESERVAS ───────────────────────────────────── -->
-        <section id="reservas">
-            <div class="container">
-                <div class="section-header" data-label="Sistema de Acceso">
-                    <h2>Reservas</h2>
-                </div>
-                <p class="mb-4">Seleccioná tu horario. El sistema bloqueará el cupo automáticamente al llenarse.</p>
-
-                <div class="booking-container">
-                    <div class="cards-grid">
-
-                        <!-- Turno 10:00 AM -->
-                        <div class="glass-card turno" id="turno-10">
-                            <div class="card-body">
-                                <small>Turno Mañana</small>
-                                <h3 class="neon-text mt-1">10:00 AM</h3>
-                                <p class="mt-2">Cupos disponibles: <span id="cupo-10" class="text-cyan">15</span></p>
-                                <div class="capacity-bar mt-2">
-                                    <div class="capacity-fill" id="bar-10" style="width: 100%"></div>
-                                </div>
-                                <button class="btn btn-primary mt-3" id="btn-10" onclick="reservar(10)">
-                                    Reservar Lugar
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Turno 12:00 PM -->
-                        <div class="glass-card turno" id="turno-12">
-                            <div class="card-body">
-                                <small>Turno Mediodía</small>
-                                <h3 class="neon-text mt-1">12:00 PM</h3>
-                                <p class="mt-2">Cupos disponibles: <span id="cupo-12" class="text-cyan">15</span></p>
-                                <div class="capacity-bar mt-2">
-                                    <div class="capacity-fill" id="bar-12" style="width: 100%"></div>
-                                </div>
-                                <button class="btn btn-primary mt-3" id="btn-12" onclick="reservar(12)">
-                                    Reservar Lugar
-                                </button>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ── CONTACTO ───────────────────────────────────── -->
-        <section id="contacto">
-            <div class="container">
-                <div class="section-header" data-label="Comunicación">
-                    <h2>Contacto</h2>
-                </div>
-
-                <div class="booking-container" style="max-width: 600px;">
-                    <form id="form-museo">
-                        <div class="form-group">
-                            <label for="nombre">Nombre</label>
-                            <input type="text" id="nombre" placeholder="Tu nombre completo" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Correo Electrónico</label>
-                            <input type="email" id="email" placeholder="tu@correo.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="mensaje">Mensaje</label>
-                            <textarea id="mensaje" placeholder="¿En qué podemos ayudarte?" rows="4"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">
-                            Enviar Mensaje
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
     </main>
-
-    <!-- ── FOOTER ─────────────────────────────────────────── -->
-    <footer>
-        <div class="container flex-between">
-            <p>&copy; 2026 Museo Eco-Sapiens | Proyecto Escolar de Tecnología</p>
-            <p>Ubicación: Sector C-14, Ciudad del Futuro</p>
-        </div>
-    </footer>
-
-    <!-- ── MODAL (contenido se inyecta desde JS) ──────────── -->
-    <div class="modal-overlay" id="modal-overlay" onclick="cerrarModalOverlay(event)">
-        <div class="modal" id="modal">
-            <button class="modal-close" onclick="event.stopPropagation(); cerrarModal()" aria-label="Cerrar">✕</button>
-            <div id="modal-contenido"></div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
 </body>
 </html>

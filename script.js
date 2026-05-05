@@ -1,185 +1,106 @@
-// ============================================================
-//  ECO-SAPIENS — Sistema de Reservas con Modal
-// ============================================================
-
+// ── CONFIGURACIÓN INICIAL ─────────────────────────────
 const CUPO_MAXIMO = 15;
-
-// Estado de cupos por turno
-const cupos = {
-  10: CUPO_MAXIMO,
-  12: CUPO_MAXIMO
+let cupos = {
+    10: 15,
+    12: 15
 };
 
-// ── RESERVAR ─────────────────────────────────────────────────
+// ── SISTEMA DE RESERVAS ───────────────────────────────
 function reservar(hora) {
-  if (cupos[hora] <= 0) {
-    mostrarModal('error', hora);
-    return;
-  }
-
-  // Descontar cupo
-  cupos[hora]--;
-
-  // Actualizar número visible
-  const spanCupo = document.getElementById(`cupo-${hora}`);
-  if (spanCupo) spanCupo.textContent = cupos[hora];
-
-  // Actualizar barra de capacidad
-  const bar = document.getElementById(`bar-${hora}`);
-  if (bar) {
-    const porcentaje = (cupos[hora] / CUPO_MAXIMO) * 100;
-    bar.style.width = porcentaje + '%';
-
-    // Cambiar color de la barra según disponibilidad
-    if (porcentaje <= 20) {
-      bar.style.background = 'linear-gradient(90deg, #ff3c50, #ff6075)';
-      bar.style.boxShadow = '0 0 6px #ff3c50';
-    } else if (porcentaje <= 50) {
-      bar.style.background = 'linear-gradient(90deg, #ffc947, #ffdb80)';
-      bar.style.boxShadow = '0 0 6px #ffc947';
+    if (cupos[hora] > 0) {
+        cupos[hora]--;
+        actualizarInterfaz(hora);
+        actualizarDashboard(hora);
+        mostrarModal('exito', hora);
+    } else {
+        mostrarModal('agotado', hora);
     }
-  }
-
-  // Si se agotó el cupo, bloquear el botón
-  if (cupos[hora] === 0) {
-    bloquearBoton(hora);
-    mostrarModal('agotado', hora);
-  } else {
-    mostrarModal('exito', hora);
-  }
 }
 
-// ── BLOQUEAR BOTÓN ────────────────────────────────────────────
-function bloquearBoton(hora) {
-  const btn = document.getElementById(`btn-${hora}`);
-  if (!btn) return;
+function actualizarInterfaz(hora) {
+    const cupoTexto = document.getElementById(`cupo-${hora}`);
+    const barra = document.getElementById(`bar-${hora}`);
+    const boton = document.getElementById(`btn-${hora}`);
 
-  btn.disabled = true;
-  btn.classList.add('sold-out');
-  btn.setAttribute('data-status', 'AGOTADO');
-  btn.textContent = 'Sin Lugares';
+    if (cupoTexto && barra) {
+        cupoTexto.innerText = cupos[hora];
+        const porcentaje = (cupos[hora] / CUPO_MAXIMO) * 100;
+        barra.style.width = porcentaje + "%";
+
+        if (cupos[hora] === 0) {
+            boton.innerText = "AGOTADO";
+            boton.classList.add("sold-out");
+            boton.disabled = true;
+        }
+    }
 }
 
-// ── MOSTRAR MODAL ─────────────────────────────────────────────
+// ── DASHBOARD Y MÉTRICAS ──────────────────────────────
+function actualizarDashboard(hora) {
+    const totalReservas = (CUPO_MAXIMO - cupos[10]) + (CUPO_MAXIMO - cupos[12]);
+    const porcentajeSaturacion = (totalReservas / (CUPO_MAXIMO * 2)) * 100;
+
+    // Actualizar números y barras
+    const metricTotal = document.getElementById('metric-total');
+    const metricPercent = document.getElementById('metric-percent');
+    const metricBar = document.getElementById('metric-bar');
+
+    if (metricTotal) metricTotal.innerText = totalReservas;
+    if (metricPercent) metricPercent.innerText = Math.round(porcentajeSaturacion) + "%";
+    if (metricBar) metricBar.style.width = porcentajeSaturacion + "%";
+
+    // Agregar al historial
+    agregarHistorial(hora);
+}
+
+function agregarHistorial(hora) {
+    const lista = document.getElementById('historial-lista');
+    if (lista) {
+        const entrada = document.createElement('div');
+        entrada.style.padding = "5px 0";
+        entrada.style.borderBottom = "1px solid rgba(255,255,255,0.1)";
+        entrada.innerHTML = `> Reserva confirmada: Turno ${hora}:00 HS - ${new Date().toLocaleTimeString()}`;
+        lista.prepend(entrada);
+    }
+}
+
+// ── GESTIÓN DE MODALES ────────────────────────────────
 function mostrarModal(tipo, hora) {
-  const overlay  = document.getElementById('modal-overlay');
-  const modal    = document.getElementById('modal');
-  const contenido = document.getElementById('modal-contenido');
+    const overlay = document.getElementById('modal-overlay');
+    const contenido = document.getElementById('modal-contenido');
+    if (!overlay || !contenido) return;
 
-  const horaNombre = hora === 10 ? '10:00 AM' : '12:00 PM';
-  const cuposRestantes = cupos[hora];
+    let mensaje = "";
+    if (tipo === 'exito') {
+        mensaje = `<h3>¡Reserva Exitosa!</h3><p>Tu lugar para las ${hora}:00 HS ha sido asegurado.</p>`;
+    } else {
+        mensaje = `<h3>Cupos Agotados</h3><p>El turno de las ${hora}:00 HS ya no tiene espacio disponible.</p>`;
+    }
 
-  let html = '';
-
-  if (tipo === 'exito') {
-    modal.className = 'modal modal--success';
-    html = `
-      <div class="modal-icon modal-icon--success">✓</div>
-      <h3 class="modal-title">¡Reserva Confirmada!</h3>
-      <div class="modal-body">
-        <p>Tu lugar para el turno de las <strong style="color: var(--cyan)">${horaNombre}</strong> ha sido registrado con éxito.</p>
-        <br>
-        <span class="modal-detail modal-detail--success">
-          ◈ Cupos restantes: ${cuposRestantes} / ${CUPO_MAXIMO}
-        </span>
-      </div>
-      <button class="btn btn-primary" style="width:100%" onclick="event.stopPropagation(); cerrarModal()">
-        Aceptar
-      </button>
-    `;
-
-  } else if (tipo === 'agotado') {
-    modal.className = 'modal modal--success';
-    html = `
-      <div class="modal-icon modal-icon--success">✓</div>
-      <h3 class="modal-title">¡Último Lugar Reservado!</h3>
-      <div class="modal-body">
-        <p>Obtuviste el <strong style="color: var(--emerald)">último cupo disponible</strong> para el turno de las <strong style="color: var(--cyan)">${horaNombre}</strong>.</p>
-        <br>
-        <span class="modal-detail modal-detail--error">
-          ⊗ Turno cerrado — cupo completo
-        </span>
-      </div>
-      <button class="btn btn-primary" style="width:100%" onclick="event.stopPropagation(); cerrarModal()">
-        Aceptar
-      </button>
-    `;
-
-  } else if (tipo === 'error') {
-    modal.className = 'modal modal--error';
-    html = `
-      <div class="modal-icon modal-icon--error">✕</div>
-      <h3 class="modal-title" style="color: #ff6075">Sin Lugares Disponibles</h3>
-      <div class="modal-body">
-        <p>El turno de las <strong style="color: var(--cyan)">${horaNombre}</strong> ya no tiene cupos disponibles.</p>
-        <br>
-        <p>Probá reservar en otro horario o volvé a intentarlo otro día.</p>
-        <br>
-        <span class="modal-detail modal-detail--error">
-          ⊗ Capacidad máxima alcanzada
-        </span>
-      </div>
-      <button class="btn btn-primary" style="width:100%;background:#ff3c50;box-shadow:0 0 20px rgba(255,60,80,0.4)" onclick="event.stopPropagation(); cerrarModal()">
-        Entendido
-      </button>
-    `;
-  }
-
-  contenido.innerHTML = html;
-  overlay.classList.add('active');
-
-  // Cerrar con tecla Escape
-  document.addEventListener('keydown', cerrarConEscape);
+    contenido.innerHTML = mensaje + '<button class="btn btn-primary mt-3" onclick="cerrarModal()">Entendido</button>';
+    overlay.classList.add('active');
 }
 
-// ── CERRAR MODAL ──────────────────────────────────────────────
 function cerrarModal() {
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('active');
-  document.removeEventListener('keydown', cerrarConEscape);
+    document.getElementById('modal-overlay').classList.remove('active');
 }
 
-// Cerrar al hacer click fuera del modal (en el overlay)
+// Cerrar al hacer clic fuera del cuadro blanco
 function cerrarModalOverlay(event) {
-  if (event.target === document.getElementById('modal-overlay')) {
-    cerrarModal();
-  }
+    if (event.target.id === 'modal-overlay') {
+        cerrarModal();
+    }
 }
 
-// Cerrar con Escape
-function cerrarConEscape(event) {
-  if (event.key === 'Escape') cerrarModal();
-}
-
-// ── FORMULARIO DE CONTACTO ────────────────────────────────────
-document.getElementById('form-museo').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const nombre  = document.getElementById('nombre').value.trim();
-  const email   = document.getElementById('email').value.trim();
-
-  if (!nombre || !email) return;
-
-  const overlay   = document.getElementById('modal-overlay');
-  const modal     = document.getElementById('modal');
-  const contenido = document.getElementById('modal-contenido');
-
-  modal.className = 'modal modal--success';
-  contenido.innerHTML = `
-    <div class="modal-icon modal-icon--success">✉</div>
-    <h3 class="modal-title">¡Mensaje Enviado!</h3>
-    <div class="modal-body">
-      <p>Gracias, <strong style="color: var(--cyan)">${nombre}</strong>. Tu mensaje fue recibido.</p>
-      <p>Te responderemos a <strong style="color: var(--emerald)">${email}</strong> a la brevedad.</p>
-    </div>
-    <button class="btn btn-primary" style="width:100%" onclick="event.stopPropagation(); cerrarModal()">
-      Aceptar
-    </button>
-  `;
-
-  overlay.classList.add('active');
-  document.addEventListener('keydown', cerrarConEscape);
-
-  // Limpiar formulario
-  this.reset();
+// ── LÓGICA DEL FORMULARIO (PROTEGIDA) ──────────────────
+// Esta parte solo se ejecuta si el formulario existe (página contacto.html)
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('form-museo');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Transmisión enviada con éxito al sistema central.');
+            this.reset();
+        });
+    }
 });
